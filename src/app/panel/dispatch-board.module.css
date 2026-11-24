@@ -150,3 +150,11 @@
 @media (max-width:700px){.table .actionCell{white-space:normal;text-align:left}.table .actionCell .rowAction{box-sizing:border-box;display:block;max-width:100%;text-align:center}}
 @media (max-width:700px){.table{min-width:0!important}}
 @media (max-width:700px){.table,.table tbody,.table tr,.table td{box-sizing:border-box}}
+
+/* La regla global .panel button[aria-pressed=true] pinta de azul oscuro con texto blanco; aquí gana la tarjeta. */
+.stages .stage,.stages .stage:hover:not(:disabled){background:white;color:var(--nexo-ink)}
+.stages .stage[aria-pressed=true],.stages .stage[aria-pressed=true]:hover:not(:disabled){background:var(--nexo-label-soft);color:var(--nexo-ink)}
+.stages .stage:disabled{color:var(--nexo-ink)}
+.stages .stage{transition:border-color 160ms var(--nexo-ease),background-color 220ms var(--nexo-ease)}
+.stages .stage .stageLabel{color:var(--nexo-muted)}
+.stages .stage[aria-pressed=true] .stageLabel{color:var(--nexo-ink)}

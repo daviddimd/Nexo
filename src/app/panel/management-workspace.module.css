@@ -80,3 +80,11 @@
  .workspace .summary > div:nth-child(odd) { border-left: 0; }
  .workspace .summary > div:nth-child(n+3) { border-top: 1px solid var(--workspace-border, #dde3e8); }
 }
+
+/* Pestañas: sin relleno azul al pulsar (la regla global de aria-pressed no aplica) y subrayado que cambia con suavidad. */
+.workspace .tabs button,.workspace .tabs button:hover:not(:disabled),.workspace .tabs button[aria-pressed=true],.workspace .tabs button[aria-pressed=true]:not(:disabled):hover{background:transparent;color:var(--nexo-ink)}
+.workspace .tabs button{transition:border-bottom-color 220ms var(--nexo-ease),opacity 160ms ease}
+.workspace .tabs button:hover:not(:disabled):not([aria-pressed=true]){border-bottom-color:var(--nexo-line)}
+.tabPane{animation:tabPaneIn 260ms var(--nexo-ease) both}
+@keyframes tabPaneIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tabPane{animation:none}}

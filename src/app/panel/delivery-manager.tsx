@@ -16,8 +16,10 @@ export default function DeliveryManager({role, busy, setBusy, request}: Props) {
    <button disabled={busy} aria-pressed={tab === 'deliveries'} onClick={() => setTab('deliveries')}>Despachos</button>
    <button disabled={busy} aria-pressed={tab === 'rates'} onClick={() => setTab('rates')}>Tarifas y cobertura</button>
   </nav>}
-  {tab === 'rates' && role === 'OWNER'
-   ? <ShippingRatesManager busy={busy} setBusy={setBusy} request={request}/>
-   : <DispatchBoard busy={busy} setBusy={setBusy} request={request}/>}
+  <div key={tab} className={styles.tabPane}>
+   {tab === 'rates' && role === 'OWNER'
+    ? <ShippingRatesManager busy={busy} setBusy={setBusy} request={request}/>
+    : <DispatchBoard busy={busy} setBusy={setBusy} request={request}/>}
+  </div>
  </div>;
 }
