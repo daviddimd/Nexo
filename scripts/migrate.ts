@@ -10,9 +10,11 @@ export async function migrate(pool:Pool) {
     await db.query("SELECT pg_advisory_xact_lock(713491281)");
     await db.query('CREATE TABLE IF NOT EXISTS schema_migrations(name text PRIMARY KEY, checksum text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())');
     for(const name of (await readdir(resolve('db'))).filter(v=>/^\d+.*\.sql$/.test(v)).sort()) {
-      const sql=await readFile(resolve('db',name),'utf8');const checksum=createHash('sha256').update(sql).digest('hex');
+      const original=await readFile(resolve('db',name),'utf8');const sql=original.replace(/\r\n/g,'\n');
+      const hash=(text:string)=>createHash('sha256').update(text).digest('hex');const checksum=hash(sql);
       const previous=await db.query('SELECT checksum FROM schema_migrations WHERE name=$1',[name]);
-      if(previous.rows[0]){if(previous.rows[0].checksum!==checksum)throw new Error(`Migration changed: ${name}`);continue;}
+      // Windows puede convertir los saltos de línea al extraer el repositorio: se acepta el hash con LF o con el archivo tal cual.
+      if(previous.rows[0]){if(previous.rows[0].checksum!==checksum&&previous.rows[0].checksum!==hash(original))throw new Error(`Migration changed: ${name}`);continue;}
       await db.query(sql);await db.query('INSERT INTO schema_migrations(name,checksum) VALUES($1,$2)',[name,checksum]);
       if(name==='011-product-taxonomy.sql'){for(const company of (await db.query('SELECT id FROM companies')).rows)await initializeTechnologyCategories(db,company.id);}
     }
