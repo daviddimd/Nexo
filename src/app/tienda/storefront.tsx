@@ -57,7 +57,7 @@ export default function Storefront({children,initialCompany,initialCategories=[]
   // Las pantallas con sesión (carrito, pedido, cuenta) piden todo a la vez en una sola ronda, para que el contenido aparezca de inmediato.
   const signedPage=checkoutPage||Boolean(orderId)||purchasesPage||settingsPage;
   const settle=<T,>(promise:Promise<T>)=>promise.then(value=>({value,error:undefined as unknown}),error=>({value:undefined as T|undefined,error}));
-  const cards404=api('customer/test-cards').catch(error=>{if(error.status===404)return {items:[]};throw error;});
+  const cards404=()=>api('customer/test-cards').catch(error=>{if(error.status===404)return {items:[]};throw error;});
   const [cat,set,me,ord,per,pro,met]=await Promise.all([
    settle(catalog(s,0,filtersNow,signedPage?1:24)),
    settle(api(`public/${encodeURIComponent(s)}/settings`)),
@@ -65,7 +65,7 @@ export default function Storefront({children,initialCompany,initialCategories=[]
    orderId?settle(api('orders/'+orderId)):null,
    signedPage&&!orderId?settle(fetchPersonal(0,0)):null,
    orderId?settle(api('customer/profile')):null,
-   orderId?settle(cards404):null,
+   orderId?settle(cards404()):null,
   ]);
   if(cat.error)throw cat.error;
   if(set.error)throw set.error;
