@@ -25,5 +25,5 @@ coverage/
 # Respaldos comprimidos y credenciales empaquetadas (nunca versionar)
 *.zip
 
-# Notas de trabajo locales del asistente
-/HANDOFF.md
+# Documentación y notas Markdown locales (no versionar en GitHub)
+*.md
